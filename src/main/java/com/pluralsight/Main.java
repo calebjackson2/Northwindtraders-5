@@ -21,7 +21,6 @@ public class Main {
         System.out.println("Please enter the last name of the customers you want to search:");
         String lastNameToSearch = scanner.nextLine();
 
-        // ✅ Replace DriverManager with BasicDataSource
         BasicDataSource dataSource = new BasicDataSource();
         dataSource.setUrl("jdbc:mysql://localhost:3306/sakila");
         dataSource.setUsername(username);
@@ -39,7 +38,6 @@ public class Main {
     public static void doSimpleQuery(BasicDataSource dataSource, String lastNameToSearch) {
 
         try (
-                // ✅ This was DriverManager before — now uses DataSource
                 Connection connection = dataSource.getConnection();
                 PreparedStatement preparedStatement = connection.prepareStatement(
                         """
@@ -73,7 +71,6 @@ public class Main {
     public static void doJoin(BasicDataSource dataSource, String lastNameToSearch) {
 
         try (
-                // ✅ Replaced DriverManager with DataSource here too
                 Connection connection = dataSource.getConnection();
                 PreparedStatement preparedStatement = connection.prepareStatement(
                         "SELECT customer.first_name, customer.last_name, " +
